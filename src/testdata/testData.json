@@ -1,0 +1,55 @@
+{
+  "validUsers": [
+    {
+      "testCaseId": "TC001",
+      "description": "Standard User Login",
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "expectedStatus": "success",
+      "role": "StandardUser"
+    },
+    {
+      "testCaseId": "TC002",
+      "description": "Performance Glitch User Login",
+      "username": "performance_glitch_user",
+      "password": "secret_sauce",
+      "expectedStatus": "success",
+      "role": "User"
+    }
+  ],
+  "invalidUsers": [
+    {
+      "testCaseId": "TC003",
+      "description": "Locked Out User Login",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "expectedStatus": "error",
+      "errorMessage": "Epic sadface: Sorry, this user has been locked out."
+    },
+    {
+      "testCaseId": "TC004",
+      "description": "Invalid Credentials Login",
+      "username": "invalid_user",
+      "password": "wrong_password",
+      "expectedStatus": "error",
+      "errorMessage": "Epic sadface: Username and password do not match any user in this service"
+    }
+  ],
+  "apiUsers": [
+    {
+      "name": "Janet Weaver",
+      "username": "jweaver",
+      "email": "janet@example.com"
+    },
+    {
+      "name": "Sarah Connor",
+      "username": "sconnor",
+      "email": "sarah@example.com"
+    },
+    {
+      "name": "Alex Mercer",
+      "username": "amercer",
+      "email": "alex@example.com"
+    }
+  ]
+}

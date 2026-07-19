@@ -1,0 +1,4 @@
+testCaseId,name,username,email,expectedStatusCode
+CSV_TC01,John Doe,johnd,john.doe@example.com,201
+CSV_TC02,Jane Smith,janes,jane.smith@example.com,201
+CSV_TC03,Robert Paulson,robertp,robert.paulson@example.com,201

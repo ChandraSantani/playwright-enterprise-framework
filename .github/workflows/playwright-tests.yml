@@ -1,0 +1,60 @@
+name: Playwright Enterprise Automation CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 2 * * 1-5' # Daily execution at 2 AM UTC on weekdays
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: 'Target Environment'
+        required: true
+        default: 'qa'
+        type: choice
+        options:
+          - dev
+          - qa
+          - staging
+
+jobs:
+  test-matrix:
+    name: Run Automation Suite (${{ matrix.project }})
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ 'api-tests', 'chromium-ui', 'firefox-ui', 'hybrid-tests' ]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers & Dependencies
+        run: npx playwright install --with-deps
+
+      - name: Execute Playwright Suite
+        env:
+          ENV: ${{ github.event.inputs.target_env || 'qa' }}
+          CI: true
+        run: npx playwright test --project=${{ matrix.project }} --config=config/playwright.config.ts
+
+      - name: Upload Test Report & Trace Artifacts
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 30
